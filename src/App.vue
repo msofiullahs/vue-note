@@ -1,25 +1,28 @@
 <script setup>
+import { RouterView, useRoute } from 'vue-router'
+import { computed } from 'vue'
+import AppHeader from '@/components/AppHeader.vue'
+import Toast from 'primevue/toast'
+import ConfirmDialog from 'primevue/confirmdialog'
+
+const route = useRoute()
+const showHeader = computed(() => !route.meta.guest)
 </script>
 
 <template>
   <div class="app">
-    <header class="app-header">
-      <div class="container">
-        <h1 class="brand">Notes</h1>
-      </div>
-    </header>
-    <main class="container">
-      <p>Welcome to the Notes app.</p>
+    <AppHeader v-if="showHeader" />
+    <main class="container main">
+      <RouterView />
     </main>
+    <Toast position="top-right" />
+    <ConfirmDialog />
   </div>
 </template>
 
 <style scoped>
-.app-header {
-  background: #fff;
-  border-bottom: 1px solid #e5e7eb;
-  padding: 16px 0;
-  margin-bottom: 24px;
+.app {
+  min-height: 100vh;
 }
 
 .container {
@@ -28,10 +31,8 @@
   padding: 0 20px;
 }
 
-.brand {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 600;
-  color: #4f46e5;
+.main {
+  padding-top: 24px;
+  padding-bottom: 48px;
 }
 </style>
