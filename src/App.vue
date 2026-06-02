@@ -1,12 +1,25 @@
 <script setup>
 import { RouterView, useRoute } from 'vue-router'
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
+import { useAuthStore } from '@/stores/auth'
 import AppHeader from '@/components/AppHeader.vue'
 import Toast from 'primevue/toast'
 import ConfirmDialog from 'primevue/confirmdialog'
 
 const route = useRoute()
+const auth = useAuthStore()
+
 const showHeader = computed(() => !route.meta.guest)
+
+onMounted(async () => {
+  if (auth.isAuthenticated) {
+    try {
+      await auth.fetchMe()
+    } catch {
+      auth.clearSession()
+    }
+  }
+})
 </script>
 
 <template>
